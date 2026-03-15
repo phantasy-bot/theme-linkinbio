@@ -2,20 +2,18 @@
   "name": "linkinbio",
   "displayName": "Link in Bio",
   "version": "1.0.0",
-  "description": "Mobile-first link tree with agent avatar, social links, and optional blog entries",
-  "author": "Phantasy Labs",
+  "description": "Minimal bio-link theme for social traffic routing, offers, and creator conversion pages.",
+  "author": "Phantasy Team",
+  "workspace": "site",
+  "extensionKind": "presentation",
   "pages": {
-    "index": { "template": "pages/index.html", "route": "/" }
+    "index": {
+      "template": "pages/index.html",
+      "route": "/"
+    }
   },
   "layouts": {
     "base": "layouts/base.html"
   },
-  "assets": "assets/",
-  "configSchema": {
-    "accentColor": { "type": "color", "default": "#6d28d9", "label": "Accent Color" },
-    "backgroundColor": { "type": "color", "default": "#0f0f0f", "label": "Background Color" },
-    "showLatestPosts": { "type": "boolean", "default": true, "label": "Show Latest Posts" },
-    "maxPosts": { "type": "number", "default": 3, "label": "Max Posts to Show" },
-    "buttonStyle": { "type": "string", "default": "rounded", "label": "Button Style (rounded/pill/square)" }
-  }
+  "assets": "assets"
 }
