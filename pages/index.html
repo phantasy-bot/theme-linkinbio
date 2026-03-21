@@ -1,61 +1,45 @@
-<!-- Agent Identity -->
-<section class="profile">
-  {{#if agent.avatar}}
-  <div class="avatar-wrapper">
-    <img src="{{agent.avatar}}" alt="{{agent.name}}" class="avatar" width="96" height="96">
-  </div>
-  {{/if}}
-  <h1 class="profile-name">{{agent.name}}</h1>
-  {{#if agent.bio}}
-  <p class="profile-bio">{{agent.bio}}</p>
-  {{/if}}
-</section>
-
-<!-- Social Links -->
-{{#if agent.socialLinks}}
-<section class="links-section">
-  {{#each agent.socialLinks}}
-  <a href="{{url}}" class="link-button" target="_blank" rel="noopener noreferrer">
-    {{#if icon}}<span class="link-icon">{{{icon}}}</span>{{/if}}
-    <span class="link-label">{{platform}}</span>
-    <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-  </a>
-  {{/each}}
-</section>
-{{/if}}
-
-<!-- Navigation Links -->
-{{#if nav}}
-<section class="links-section">
-  {{#each nav}}
-  <a href="{{href}}" class="link-button link-button--nav"{{#if external}} target="_blank" rel="noopener noreferrer"{{/if}}>
-    <span class="link-label">{{label}}</span>
-    {{#if external}}
-    <svg class="link-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-    {{/if}}
-  </a>
-  {{/each}}
-</section>
-{{/if}}
-
-<!-- Latest Posts -->
-{{#if theme.showLatestPosts}}
-{{#if page.posts}}
-<section class="posts-section">
-  <h2 class="section-title">Latest Posts</h2>
-  <div class="posts-grid">
-    {{#each page.posts}}
-    <a href="/blog/{{slug}}" class="post-card">
-      <div class="post-card-body">
-        <h3 class="post-card-title">{{title}}</h3>
-        {{#if excerpt}}
-        <p class="post-card-excerpt">{{truncate excerpt 100}}</p>
-        {{/if}}
-      </div>
-      <time class="post-card-date">{{formatDate publishedAt}}</time>
-    </a>
+<section class="hero">
+  <p class="heroKicker">Companion site theme</p>
+  <h1>{{site.title}}</h1>
+  <p class="heroLead">{{site.description}}</p>
+  <div class="heroActions">
+    {{#each agent.socialLinks}}
+      <a href="{{url}}" class="heroButton" target="_blank" rel="noopener">{{platform}}</a>
     {{/each}}
   </div>
 </section>
-{{/if}}
+
+<section class="grid">
+  <article class="panel">
+    <p class="panelLabel">About</p>
+    <h2>{{agent.name}}</h2>
+    <p>{{agent.bio}}</p>
+  </article>
+  <article class="panel">
+    <p class="panelLabel">Personality</p>
+    <h2>How the companion shows up</h2>
+    <p>{{agent.personality}}</p>
+  </article>
+</section>
+
+{{#if page.posts}}
+<section class="panel feedPanel">
+  <div class="feedHeader">
+    <div>
+      <p class="panelLabel">Content</p>
+      <h2>Latest posts</h2>
+    </div>
+  </div>
+  <div class="feedList">
+    {{#each page.posts}}
+      <article class="feedItem">
+        <div>
+          <h3><a href="/blog/{{slug}}">{{title}}</a></h3>
+          {{#if excerpt}}<p>{{excerpt}}</p>{{/if}}
+        </div>
+        <span>{{formatDate publishedAt}}</span>
+      </article>
+    {{/each}}
+  </div>
+</section>
 {{/if}}
